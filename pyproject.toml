@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytorch-cnn-vision"
+authors = [
+    { name = "Imtiaz Ahmad", email = "imtiazahmadadrali@gmail.com" }
+]
+description = "Production-oriented image classification system built with PyTorch, CNNs, FastAPI, Docker, and automated testing."
+version = "0.1.0"
+license = "MIT"
+requires-python = ">=3.11,<3.13"
+
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "Pillow"
+]
+
+[options.packages.find]
+where = ["src"]
+include = ["visrion*"]
+
+[options.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff"
+]
