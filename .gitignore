@@ -18,7 +18,7 @@ dist/
 build/
 
 # Data and model artifacts
-data/
+/data/
 runs/
 *.pth
 *.pt
@@ -32,3 +32,6 @@ runs/
 
 # macOS
 .DS_Store
+
+# Temporary files
+/TempScript
