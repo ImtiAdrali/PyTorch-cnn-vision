@@ -31,33 +31,29 @@ class ConvBlock(nn.Module):
         if out_channels <= 0:
             raise ValueError("out_channels must be positive.")
 
-        self.conv1 = nn.Conv2d(
-            in_channels=in_channels,
-            out_channels=out_channels,
-            kernel_size=3,
-            stride=1,
-            padding=1,
+        self.block = nn.Sequential(
+            nn.Conv2d(
+                in_channels=in_channels,
+                out_channels=out_channels,
+                kernel_size=3,
+                stride=1,
+                padding=1,
+            ),
+            nn.ReLU(),
+            nn.Conv2d(
+                in_channels=out_channels,
+                out_channels=out_channels,
+                kernel_size=3,
+                stride=1,
+                padding=1,
+            ),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=2, stride=2)
         )
 
-        self.conv2 = nn.Conv2d(
-            in_channels=out_channels,
-            out_channels=out_channels,
-            kernel_size=3,
-            stride=1,
-            padding=1,
-        )
 
-        self.relu = nn.ReLU()
-        self.pool = nn.MaxPool2d(kernel_size=2, stride=2)
+
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Apply convolutions, activations, and max pooling."""
-        x = self.conv1(x)
-        x = self.relu(x)
-
-        x = self.conv2(x)
-        x = self.relu(x)
-
-        x = self.pool(x)
-
-        return x
+        return self.block(x)
